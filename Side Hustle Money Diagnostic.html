@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Side Hustle Wealth Builder™ Money Diagnostic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F3735;
+    --ink-soft:#4C5D5A;
+    --parchment:#FAF5EC;
+    --parchment-2:#F1E9D8;
+    --card:#FFFFFF;
+    --gold:#B4872C;
+    --gold-soft:#E6D2A6;
+    --clay:#A24E3D;
+    --clay-soft:#F0DAD3;
+    --sage:#3F6E64;
+    --line:#E4DCC8;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 12% 8%, rgba(180,135,44,0.10), transparent 45%),
+      radial-gradient(circle at 88% 92%, rgba(162,78,61,0.08), transparent 45%),
+      var(--parchment);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .stage{
+    width:100%;
+    max-width:600px;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:10px;
+  }
+  h1.brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(26px,5vw,34px);
+    text-align:center;
+    margin:0 0 6px;
+    line-height:1.15;
+  }
+  .sub{
+    text-align:center;
+    font-style:italic;
+    font-family:'Fraunces', serif;
+    color:var(--ink-soft);
+    font-size:16px;
+    margin:0 0 28px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 32px;
+    box-shadow:0 20px 50px -25px rgba(31,55,53,0.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:5px;
+    background:linear-gradient(90deg,var(--gold),var(--clay));
+  }
+  /* progress */
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .progress-track{
+    flex:1;
+    height:5px;
+    border-radius:3px;
+    background:var(--parchment-2);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--sage),var(--gold));
+    width:0%;
+    transition:width .45s ease;
+  }
+  .progress-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .q-text{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:20px;
+    line-height:1.4;
+    margin:0 0 22px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .opt{
+    border:1.5px solid var(--line);
+    background:var(--parchment);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s, transform .1s;
+    line-height:1.45;
+  }
+  .opt:hover{border-color:var(--gold-soft); background:#fff;}
+  .opt.selected{
+    border-color:var(--gold);
+    background:#FFF9EC;
+    font-weight:600;
+  }
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:26px;
+  }
+  button{
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    border:none;
+    cursor:pointer;
+    border-radius:999px;
+    padding:12px 26px;
+    transition:transform .12s, opacity .12s, background .15s;
+  }
+  button:active{transform:scale(0.97);}
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+  }
+  .btn-primary:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    padding:12px 8px;
+  }
+  .btn-gold{
+    background:linear-gradient(90deg,var(--gold),#C79A46);
+    color:#fff;
+  }
+  /* intro screen */
+  .intro-copy{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.65;
+    margin-bottom:26px;
+  }
+  .center{display:flex;justify-content:center;}
+  /* gate screen */
+  .field{
+    margin-bottom:14px;
+  }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    letter-spacing:.02em;
+  }
+  .field input{
+    width:100%;
+    padding:13px 14px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:14.5px;
+    background:var(--parchment);
+  }
+  .field input:focus{
+    outline:2px solid var(--gold-soft);
+    border-color:var(--gold);
+  }
+  .lock-note{
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-top:16px;
+  }
+  .error-msg{
+    color:var(--clay);
+    font-size:12.5px;
+    margin-top:6px;
+    display:none;
+  }
+  /* results */
+  .result-icon{font-size:40px; text-align:center; margin-bottom:4px;}
+  .result-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:24px;
+    text-align:center;
+    margin:0 0 10px;
+  }
+  .result-desc{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.6;
+    margin:0 0 22px;
+  }
+  /* leak gauge - signature element */
+  .gauge-wrap{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:var(--parchment);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin-bottom:22px;
+  }
+  .gauge-jar{ flex-shrink:0; }
+  .gauge-copy{ flex:1; }
+  .gauge-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--clay);
+    margin-bottom:4px;
+  }
+  .gauge-value{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .gauge-sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .leak-list{
+    list-style:none;
+    margin:0 0 24px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .leak-list li{
+    background:var(--clay-soft);
+    border-left:3px solid var(--clay);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:13.5px;
+    line-height:1.5;
+  }
+  .divider{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:24px 0;
+  }
+  .offer-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    text-align:center;
+    margin:0 0 4px;
+  }
+  .offer-sub{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin:0 0 16px;
+  }
+  .offer-list{
+    list-style:none;
+    margin:0 0 22px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .offer-list li{
+    font-size:13.5px;
+    line-height:1.5;
+    padding-left:22px;
+    position:relative;
+  }
+  .offer-list li::before{
+    content:"✔";
+    position:absolute;
+    left:0;
+    top:0;
+    color:var(--sage);
+    font-weight:700;
+  }
+  .closing-line{
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.6;
+    margin:0 0 22px;
+  }
+  .cta{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    padding:16px;
+    border-radius:12px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    color:#fff;
+    background:linear-gradient(90deg,var(--gold),var(--clay));
+    box-shadow:0 14px 30px -14px rgba(162,78,61,0.55);
+  }
+  .cta:hover{opacity:.93;}
+  .restart{
+    text-align:center;
+    margin-top:16px;
+  }
+  .restart button{
+    background:none;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    text-decoration:underline;
+    padding:4px;
+  }
+  .hidden{display:none !important;}
+  @media (max-width:480px){
+    .card{padding:26px 20px;}
+    .gauge-wrap{flex-direction:column; text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="eyebrow">Money Diagnostic</div>
+  <h1 class="brand">💰 Side Hustle Wealth Builder™</h1>
+  <p class="sub">Where is your side hustle money going?</p>
+
+  <div class="card">
+
+    <!-- INTRO -->
+    <div id="screen-intro">
+      <p class="intro-copy">You work hard for your extra income. Now let's find out what's preventing you from keeping more of it. Answer 7 quick questions to get your personalized Money Diagnosis.</p>
+      <div class="center">
+        <button class="btn-primary" onclick="goToQuestion(0)">Begin Diagnostic →</button>
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div id="screen-quiz" class="hidden">
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">Q1 / 7</div>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="qOptions"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" id="backBtn" onclick="prevQuestion()">← Back</button>
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- EMAIL GATE -->
+    <div id="screen-gate" class="hidden">
+      <p class="eyebrow" style="text-align:center;">🔒 Diagnosis ready</p>
+      <p class="q-text" style="text-align:center;">Where should we send your Money Diagnosis?</p>
+      <div class="field">
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" placeholder="Jane">
+      </div>
+      <div class="field">
+        <label for="emailAddr">Email address</label>
+        <input type="email" id="emailAddr" placeholder="jane@email.com">
+        <div class="error-msg" id="emailError">Please enter a valid email address.</div>
+      </div>
+      <div class="center">
+        <button class="btn-gold" onclick="unlockResults()">Unlock My Diagnosis →</button>
+      </div>
+      <p class="lock-note">Your results stay private and unlock instantly below.</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="screen-results" class="hidden">
+      <div class="result-icon" id="resIcon"></div>
+      <p class="result-title" id="resTitle"></p>
+      <p class="result-desc" id="resDesc"></p>
+
+      <div class="gauge-wrap">
+        <div class="gauge-jar">
+          <svg width="56" height="72" viewBox="0 0 56 72" fill="none">
+            <path d="M14 6H42V14C42 14 48 18 48 30V60C48 66.6274 42.6274 72 36 72H20C13.3726 72 8 66.6274 8 60V30C8 18 14 14 14 14V6Z" stroke="#A24E3D" stroke-width="2.5" fill="#F0DAD3"/>
+            <rect id="gaugeFillRect" x="10" y="60" width="36" height="10" fill="#A24E3D"/>
+            <line x1="14" y1="6" x2="42" y2="6" stroke="#A24E3D" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="gauge-copy">
+          <div class="gauge-label">Estimated leak level</div>
+          <div class="gauge-value" id="gaugeValue">—</div>
+          <div class="gauge-sub" id="gaugeSub">based on your 7 answers</div>
+        </div>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--ink-soft); text-align:center; margin:0 0 12px;">
+        One or more of these hidden money leaks may be costing you hundreds — or even thousands — of dollars each year:
+      </p>
+      <ul class="leak-list">
+        <li>🔓 <strong>Money Leak #1:</strong> You don't have a system for paying yourself first.</li>
+        <li>🔓 <strong>Money Leak #2:</strong> Your income, taxes, and business expenses are all mixed together.</li>
+        <li>🔓 <strong>Money Leak #3:</strong> You're earning more — but you're not keeping more.</li>
+      </ul>
+
+      <hr class="divider">
+
+      <p class="offer-title">Ready to Fix It?</p>
+      <p class="offer-sub">Inside The Side Hustle Wealth Builder — Busy, But Broke™, you'll learn how to:</p>
+      <ul class="offer-list">
+        <li>Know which side hustle is actually making you money.</li>
+        <li>Build an Income Command Center™ to track every dollar.</li>
+        <li>Create a Money Allocation System™ so every payment has a purpose.</li>
+        <li>Estimate taxes before tax season — not after.</li>
+        <li>Follow a simple Payday Routine™ that keeps your business organized.</li>
+        <li>Use the FIX IT NOW Decision Guide™ to know when to keep, fix, automate, or quit a side hustle.</li>
+      </ul>
+      <p class="closing-line">Because successful women don't just earn more… they build systems that help them keep more and turn income into lasting wealth.</p>
+
+      <a class="cta" href="https://shop.beacons.ai/smhw/4fdaaa5e-0051-462a-8a7c-e4916eaafceb" target="_blank" rel="noopener">Get Busy, But Broke™ Now →</a>
+
+      <div class="restart">
+        <button onclick="restartQuiz()">Retake the diagnostic</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "After paying business expenses, taxes, and personal bills, how much of your side hustle income do you usually keep?",
+    options: ["Almost nothing","Less than half","About half","Most of it"]
+  },
+  {
+    text: "When your side hustle gets paid, what happens first?",
+    options: [
+      "I spend what I need and hope there’s money left.",
+      "Everything goes into one account.",
+      "I save a little when I remember.",
+      "I have a system for paying myself, saving for taxes, and setting money aside."
+    ]
+  },
+  {
+    text: "Do you know exactly how profitable your side hustle was last month?",
+    options: ["No idea.","I could guess.","I know my income but not my profit.","Yes—I know both my income and profit."]
+  },
+  {
+    text: "Which statement best describes your business finances?",
+    options: [
+      "I make money, but I never know where it went.",
+      "I constantly move money between accounts.",
+      "Some months feel great, others feel stressful.",
+      "I have a plan for every dollar my business earns."
+    ]
+  },
+  {
+    text: "Which of these worries you the most?",
+    options: ["Paying taxes.","Unexpected business expenses.","Not paying myself enough.","Turning my extra income into long-term wealth."]
+  },
+  {
+    text: "How often do you review your side hustle finances?",
+    options: ["Only during tax season.","When I think something is wrong.","Once a month.","Every payday using a routine."]
+  },
+  {
+    text: "If your side hustle doubled its income next month, what would most likely happen?",
+    options: [
+      "I’d probably spend most of it.",
+      "I’d be unsure how much to save for taxes.",
+      "I’d save some but without a clear plan.",
+      "I’d know exactly where every dollar should go."
+    ]
+  }
+];
+
+const results = [
+  { icon:"💸", title:"The Income Chaser", desc:"You’re working hard to make more money, but you don’t have a system to keep it.", leak:88 },
+  { icon:"💼", title:"The Busy but Broke Side Hustler", desc:"Your side hustle is generating income, but disorganized money management is making it difficult to build wealth.", leak:64 },
+  { icon:"📈", title:"The Profit Builder", desc:"You’re making progress. With a few financial systems, you can keep more of what you earn and reduce money stress.", leak:36 },
+  { icon:"👑", title:"The Wealth Builder", desc:"You’ve moved beyond simply making money. You’re using systems to protect your profits and grow long-term wealth.", leak:12 }
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill(null);
+
+function showScreen(id){
+  ["screen-intro","screen-quiz","screen-gate","screen-results"].forEach(s=>{
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+}
+
+function goToQuestion(i){
+  current = i;
+  showScreen("screen-quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById("qText").textContent = q.text;
+  document.getElementById("progressLabel").textContent = `Q${current+1} / ${questions.length}`;
+  document.getElementById("progressFill").style.width = `${((current)/questions.length)*100}%`;
+
+  const optWrap = document.getElementById("qOptions");
+  optWrap.innerHTML = "";
+  q.options.forEach((opt, idx)=>{
+    const div = document.createElement("div");
+    div.className = "opt" + (answers[current]===idx ? " selected" : "");
+    div.textContent = opt;
+    div.onclick = ()=>selectOption(idx);
+    optWrap.appendChild(div);
+  });
+
+  document.getElementById("backBtn").style.visibility = current===0 ? "hidden" : "visible";
+  document.getElementById("nextBtn").disabled = answers[current]===null;
+  document.getElementById("nextBtn").textContent = current===questions.length-1 ? "See my results →" : "Next →";
+}
+
+function selectOption(idx){
+  answers[current] = idx;
+  renderQuestion();
+}
+
+function nextQuestion(){
+  if(answers[current]===null) return;
+  if(current < questions.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    document.getElementById("progressFill").style.width = "100%";
+    showScreen("screen-gate");
+  }
+}
+
+function prevQuestion(){
+  if(current>0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function unlockResults(){
+  const email = document.getElementById("emailAddr").value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!emailOk){
+    document.getElementById("emailError").style.display = "block";
+    return;
+  }
+  document.getElementById("emailError").style.display = "none";
+  renderResults();
+  showScreen("screen-results");
+}
+
+function renderResults(){
+  const counts = [0,0,0,0];
+  answers.forEach(a=>{ if(a!==null) counts[a]++; });
+  let maxIdx = 0;
+  for(let i=1;i<4;i++){ if(counts[i] > counts[maxIdx]) maxIdx = i; }
+  const r = results[maxIdx];
+
+  document.getElementById("resIcon").textContent = r.icon;
+  document.getElementById("resTitle").textContent = r.title;
+  document.getElementById("resDesc").textContent = r.desc;
+  document.getElementById("gaugeValue").textContent = r.leak + "% leaking";
+
+  const fillHeight = Math.round((r.leak/100) * 62);
+  const rect = document.getElementById("gaugeFillRect");
+  rect.setAttribute("y", 70 - fillHeight);
+  rect.setAttribute("height", fillHeight);
+}
+
+function restartQuiz(){
+  answers.fill(null);
+  current = 0;
+  document.getElementById("firstName").value = "";
+  document.getElementById("emailAddr").value = "";
+  showScreen("screen-intro");
+}
+</script>
+</body>
+</html>
